@@ -191,6 +191,12 @@ export function MembersClient({ members: initial }: { members: Member[] }) {
                   {new Date(m.created_at).toLocaleDateString()}
                 </td>
                 <td className="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                  <a
+                    href={`/wrapped?member=${m.id}`}
+                    className="text-xs text-slate-300 hover:text-fuchsia-300 border border-slate-600 bg-slate-800 rounded px-2 py-1 font-semibold transition-colors hover:bg-slate-700 hover:border-fuchsia-400"
+                  >
+                    Wrapped
+                  </a>
                   {m.is_active && (
                     <button
                       onClick={() => handleResetLink(m)}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-type Season = { id: number; name: string; year: number };
+type Season = { id: number; name: string; year: number; wrapped_enabled?: boolean };
 type Week = {
   id: number;
   week_number: number;
@@ -36,6 +36,22 @@ export function WeeksClient({ seasons, currentSeason, weeks: initialWeeks }: Pro
   const [closingWeekId, setClosingWeekId] = useState<number | null>(null);
   const [unresolvedGames, setUnresolvedGames] = useState<{ id: string; home_team: string; away_team: string }[]>([]);
   const [reopenConfirmId, setReopenConfirmId] = useState<number | null>(null);
+  const [wrappedEnabled, setWrappedEnabled] = useState(currentSeason?.wrapped_enabled ?? false);
+  const [wrappedSaving, setWrappedSaving] = useState(false);
+
+  async function handleWrappedToggle() {
+    if (!currentSeason) return;
+    setWrappedSaving(true);
+    const res = await fetch(`/api/admin/seasons/${currentSeason.id}/wrapped`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled: !wrappedEnabled }),
+    });
+    setWrappedSaving(false);
+    if (!res.ok) { alert("Failed to update Wrapped"); return; }
+    setWrappedEnabled(!wrappedEnabled);
+    router.refresh();
+  }
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -108,12 +124,35 @@ export function WeeksClient({ seasons, currentSeason, weeks: initialWeeks }: Pro
             <p className="text-slate-300 text-sm mt-1">{currentSeason.name}</p>
           )}
         </div>
+        <div className="flex items-center gap-2">
+          {currentSeason && (
+            <>
+              <a
+                href="/wrapped"
+                className="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2"
+              >
+                Preview Wrapped
+              </a>
+              <button
+                onClick={handleWrappedToggle}
+                disabled={wrappedSaving}
+                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-40 ${
+                  wrappedEnabled
+                    ? "bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/25 hover:bg-fuchsia-400"
+                    : "border border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                }`}
+              >
+                Wrapped: {wrappedEnabled ? "On" : "Off"}
+              </button>
+            </>
+          )}
         <button
           onClick={() => setShowForm(!showForm)}
           className="bg-sky-500 text-slate-950 px-4 py-2 rounded-lg text-sm font-semibold shadow-lg shadow-sky-500/25 transition-colors hover:bg-sky-400 disabled:opacity-40 disabled:shadow-none"
         >
           + New Week
         </button>
+        </div>
       </div>
 
       {!currentSeason && (

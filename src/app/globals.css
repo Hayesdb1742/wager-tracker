@@ -69,3 +69,41 @@
     outline-offset: 2px;
   }
 }
+
+/* ---------------------------------------------------------------- Season Wrapped */
+
+@keyframes wrapped-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes wrapped-pop {
+  0% { opacity: 0; transform: scale(0.6) rotate(-3deg); }
+  60% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes wrapped-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes wrapped-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes wrapped-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 40px) scale(1.15); }
+}
+
+.wrapped-rise { animation: wrapped-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.wrapped-pop { animation: wrapped-pop 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.wrapped-grow { transform-origin: left; animation: wrapped-grow 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.wrapped-fill { width: 0; animation-name: wrapped-fill; animation-timing-function: linear; animation-fill-mode: forwards; }
+.wrapped-blob { animation: wrapped-blob 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-rise, .wrapped-pop, .wrapped-grow, .wrapped-blob { animation: none; }
+}

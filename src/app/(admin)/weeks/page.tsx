@@ -15,7 +15,7 @@ export default async function WeeksPage() {
 
   const { data: seasons } = await admin
     .from("seasons")
-    .select("id, name, year, is_active")
+    .select("id, name, year, is_active, wrapped_enabled")
     .order("year", { ascending: false });
 
   // The flagged season, not a year match — two 2026 seasons exist (regular and
