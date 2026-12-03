@@ -2,7 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { getWrappedSeason } from "@/lib/wrapped";
+import { getWrappedSeason, hasSeenWrapped } from "@/lib/wrapped";
+import { WrappedAutoOpen } from "./wrapped/WrappedAutoOpen";
 
 export default async function MemberLayout({
   children,
@@ -24,6 +25,10 @@ export default async function MemberLayout({
   }
 
   const isAdmin = profile?.role === "ADMIN";
+
+  // After the reveal, each member's first visit drops them straight into their Wrapped.
+  const autoOpenWrapped =
+    !!wrappedSeason?.wrapped_enabled && !(await hasSeenWrapped(admin, user.id, wrappedSeason.id));
 
   return (
     <div className="min-h-screen bg-slate-950">
@@ -61,6 +66,7 @@ export default async function MemberLayout({
           </Link>
         </div>
       </nav>
+      {autoOpenWrapped && <WrappedAutoOpen />}
       <main className="max-w-4xl mx-auto px-4 py-8">{children}</main>
     </div>
   );
