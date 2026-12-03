@@ -584,6 +584,7 @@ export type Database = {
           id: number
           is_active: boolean
           name: string
+          wrapped_enabled: boolean
           year: number
         }
         Insert: {
@@ -591,6 +592,7 @@ export type Database = {
           id?: number
           is_active?: boolean
           name: string
+          wrapped_enabled?: boolean
           year: number
         }
         Update: {
@@ -598,6 +600,7 @@ export type Database = {
           id?: number
           is_active?: boolean
           name?: string
+          wrapped_enabled?: boolean
           year?: number
         }
         Relationships: []
