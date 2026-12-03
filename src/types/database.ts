@@ -733,6 +733,39 @@ export type Database = {
           },
         ]
       }
+      wrapped_views: {
+        Row: {
+          member_id: string
+          season_id: number
+          seen_at: string
+        }
+        Insert: {
+          member_id: string
+          season_id: number
+          seen_at?: string
+        }
+        Update: {
+          member_id?: string
+          season_id?: number
+          seen_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wrapped_views_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wrapped_views_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: false
+            referencedRelation: "seasons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       game_lines_latest: {
