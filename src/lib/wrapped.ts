@@ -383,6 +383,24 @@ export async function getWrappedSeason(admin: AdminClient) {
   return data;
 }
 
+/** Whether the member has already opened this season's Wrapped (so it stops opening itself). */
+export async function hasSeenWrapped(admin: AdminClient, memberId: string, seasonId: number) {
+  const { data } = await admin
+    .from("wrapped_views")
+    .select("member_id")
+    .eq("member_id", memberId)
+    .eq("season_id", seasonId)
+    .maybeSingle();
+  return data !== null;
+}
+
+/** Record the first viewing. Re-opening it later leaves the original time alone. */
+export async function markWrappedSeen(admin: AdminClient, memberId: string, seasonId: number) {
+  await admin
+    .from("wrapped_views")
+    .upsert({ member_id: memberId, season_id: seasonId }, { ignoreDuplicates: true });
+}
+
 export async function getWrapped(
   admin: AdminClient,
   memberId: string,
