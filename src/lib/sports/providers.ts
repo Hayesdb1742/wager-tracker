@@ -62,9 +62,13 @@ async function fetchCfbdWeek(year: number, week: number): Promise<UpstreamGame[]
   return games.map(mapCfbdGame);
 }
 
+// Results sync looks games up here by id, so this has to cover the postseason
+// too: bowl and CFP games are seasonType=postseason in cfbd, and a regular-only
+// fetch left them SCHEDULED forever, so their pool week could never close.
+// Only games already in the week are touched, so the extra rows are harmless.
 export async function fetchCfbdSeason(year: number): Promise<UpstreamGame[]> {
   const games = await fetchCfbd(
-    `/games?year=${year}&seasonType=regular&classification=fbs&division=fbs`
+    `/games?year=${year}&seasonType=both&classification=fbs&division=fbs`
   );
   return games.map(mapCfbdGame);
 }
